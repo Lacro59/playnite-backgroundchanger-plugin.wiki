@@ -48,54 +48,33 @@ If the item is not enabled in the plugin settings, it is collapsed.
 
 ```
 <StackPanel Tag="{PluginSettings Plugin=BackgroundChanger, Path=HasDataBackground}">
-    <StackPanel.Style>
-	<Style TargetType="{x:Type StackPanel}">
-		<Setter Property="Visibility" Value="Visible" />
-		<Style.Triggers>
-			<DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
-				<Setter Property="Visibility" Value="Collapsed" />
-			</DataTrigger>
-			<DataTrigger Binding="{PluginSettings Plugin=BackgroundChanger, Path=EnableBackgroundImage}" Value="{x:Null}">
-				<Setter Property="Visibility" Value="Visible" />
-			</DataTrigger>
-			<DataTrigger Binding="{PluginSettings Plugin=BackgroundChanger, Path=EnableBackgroundImage}" Value="False">
-				<Setter Property="Visibility" Value="Visible" />
-			</DataTrigger>
-			<DataTrigger Binding="{PluginSettings Plugin=BackgroundChanger, Path=EnableBackgroundImage}" Value="True">
-				<Setter Property="Visibility" Value="Collapsed" />
-			</DataTrigger>
-		</Style.Triggers>
-	</Style>
-    </StackPanel.Style>
+	<StackPanel.Style>
+		<Style TargetType="{x:Type StackPanel}">
+			<Setter Property="Visibility" Value="Visible" />
+			<Style.Triggers>
+				<DataTrigger Binding="{Binding ElementName=BackgroundChanger_PluginBackgroundImage, Path=Visibility}" Value="Visible">
+					<Setter Property="Visibility" Value="Collapsed" />
+				</DataTrigger>
+			</Style.Triggers>
+		</Style>
+	</StackPanel.Style>
 
-    <FadeImage x:Name="PART_ImageBackground" Stretch="Uniform" 
-               HorizontalAlignment="Center" VerticalAlignment="Top">
-        <FadeImage.ImageOpacityMask>
-            <RadialGradientBrush GradientOrigin="0.5,0" Center="0.5,0" RadiusX="2" RadiusY="0.9">
-                <RadialGradientBrush.GradientStops>
-                    <GradientStop Color="Black" Offset="0.3" />
-                    <GradientStop Color="Transparent" Offset="1" />
-                </RadialGradientBrush.GradientStops>
-            </RadialGradientBrush>
-        </FadeImage.ImageOpacityMask>
-    </FadeImage>
+	<FadeImage x:Name="PART_ImageBackground" Stretch="Uniform" 
+			   HorizontalAlignment="Center" VerticalAlignment="Top">
+		<FadeImage.ImageOpacityMask>
+			<RadialGradientBrush GradientOrigin="0.5,0" Center="0.5,0" RadiusX="2" RadiusY="0.9">
+				<RadialGradientBrush.GradientStops>
+					<GradientStop Color="Black" Offset="0.3" />
+					<GradientStop Color="Transparent" Offset="1" />
+				</RadialGradientBrush.GradientStops>
+			</RadialGradientBrush>
+		</FadeImage.ImageOpacityMask>
+	</FadeImage>
 </StackPanel>
 
-<StackPanel Tag="{PluginSettings Plugin=BackgroundChanger, Path=HasDataBackground}">
-    <StackPanel.Style>
-        <Style TargetType="{x:Type StackPanel}">
-            <Setter Property="Visibility" Value="Collapsed" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-    </StackPanel.Style>
-
-    <ContentControl x:Name="BackgroundChanger_PluginBackgroundImage"
-                    HorizontalAlignment="Center" VerticalAlignment="Top" />
-</StackPanel>
+<!-- BackgroundChanger plugin background -->
+<ContentControl x:Name="BackgroundChanger_PluginBackgroundImage"
+				HorizontalAlignment="Center" VerticalAlignment="Top" />
 ```
 
 ### Show cover images changer
