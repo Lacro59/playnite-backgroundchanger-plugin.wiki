@@ -105,19 +105,10 @@ If the item is not enabled in the plugin settings, it is collapsed.
             Tag="{PluginSettings Plugin=BackgroundChanger, Path=HasDataCover}">
     <StackPanel.Style>
         <Style TargetType="{x:Type StackPanel}">
-            <Setter Property="Visibility" Value="Collapsed" />
+            <Setter Property="Visibility" Value="Visible" />
             <Style.Triggers>
-                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="False">
-	                <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-                <DataTrigger Binding="{PluginSettings Plugin=BackgroundChanger, Path=EnableCoverImage}" Value="{x:Null}">
-	                <Setter Property="Visibility" Value="Visible" />
-                </DataTrigger>
-                <DataTrigger Binding="{PluginSettings Plugin=BackgroundChanger, Path=EnableCoverImage}" Value="False">
-	                <Setter Property="Visibility" Value="Visible" />
-                </DataTrigger>
-                <DataTrigger Binding="{PluginSettings Plugin=BackgroundChanger, Path=EnableCoverImage}" Value="True">
-	                <Setter Property="Visibility" Value="Collapsed" />
+                <DataTrigger Binding="{Binding ElementName=BackgroundChanger_PluginCoverImage, Path=Visibility}" Value="Visible">
+                    <Setter Property="Visibility" Value="Collapsed" />
                 </DataTrigger>
             </Style.Triggers>
         </Style>
@@ -129,24 +120,7 @@ If the item is not enabled in the plugin settings, it is collapsed.
            RenderOptions.BitmapScalingMode="Fant" />
 </StackPanel>
 
-<StackPanel DockPanel.Dock="Right" VerticalAlignment="Bottom"
-            Tag="{PluginSettings Plugin=BackgroundChanger, Path=HasDataCover}">
-    <StackPanel.Style>
-        <Style TargetType="{x:Type StackPanel}">
-            <Setter Property="Visibility" Value="Visible" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="False">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="{x:Null}">
-                    <Setter Property="Visibility" Value="Visible" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-    </StackPanel.Style>
-
-    <ContentControl x:Name="BackgroundChanger_PluginCoverImage"
-                    Height="{Settings GameDetailsCoverHeight}"
-                    VerticalAlignment="Bottom" />
-</StackPanel>
+<ContentControl x:Name="BackgroundChanger_PluginCoverImage"
+                DockPanel.Dock="Right" VerticalAlignment="Bottom"
+                Height="{Settings GameDetailsCoverHeight}" />
 ```
