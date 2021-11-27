@@ -49,14 +49,23 @@ If the item is not enabled in the plugin settings, it is collapsed.
 ```
 <StackPanel Tag="{PluginSettings Plugin=BackgroundChanger, Path=HasDataBackground}">
     <StackPanel.Style>
-        <Style TargetType="{x:Type StackPanel}">
-            <Setter Property="Visibility" Value="Visible" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
+	<Style TargetType="{x:Type StackPanel}">
+		<Setter Property="Visibility" Value="Visible" />
+		<Style.Triggers>
+			<DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
+				<Setter Property="Visibility" Value="Collapsed" />
+			</DataTrigger>
+			<DataTrigger Binding="{PluginSettings Plugin=BackgroundChanger, Path=EnableBackgroundImage}" Value="{x:Null}">
+				<Setter Property="Visibility" Value="Visible" />
+			</DataTrigger>
+			<DataTrigger Binding="{PluginSettings Plugin=BackgroundChanger, Path=EnableBackgroundImage}" Value="False">
+				<Setter Property="Visibility" Value="Visible" />
+			</DataTrigger>
+			<DataTrigger Binding="{PluginSettings Plugin=BackgroundChanger, Path=EnableBackgroundImage}" Value="True">
+				<Setter Property="Visibility" Value="Collapsed" />
+			</DataTrigger>
+		</Style.Triggers>
+	</Style>
     </StackPanel.Style>
 
     <FadeImage x:Name="PART_ImageBackground" Stretch="Uniform" 
