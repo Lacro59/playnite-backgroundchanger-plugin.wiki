@@ -74,7 +74,6 @@ If the item is not enabled in the plugin settings, it is collapsed.
 
 <!-- BackgroundChanger plugin background -->
 <ContentControl x:Name="BackgroundChanger_PluginBackgroundImage"
-                Visibility="{PluginStatus Plugin=playnite-backgroundchanger-plugin, Status=Installed}"
 		HorizontalAlignment="Center" VerticalAlignment="Top" />
 ```
 
@@ -101,7 +100,6 @@ If the item is not enabled in the plugin settings, it is collapsed.
 </StackPanel>
 
 <ContentControl x:Name="BackgroundChanger_PluginCoverImage"
-                Visibility="{PluginStatus Plugin=playnite-backgroundchanger-plugin, Status=Installed}"
                 DockPanel.Dock="Right" VerticalAlignment="Bottom"
                 Height="{Settings GameDetailsCoverHeight}" />
 ```
